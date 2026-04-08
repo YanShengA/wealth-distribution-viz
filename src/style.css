@@ -1,0 +1,72 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(96, 165, 250, 0.1), transparent 22%),
+    radial-gradient(circle at 86% 10%, rgba(251, 146, 60, 0.08), transparent 18%),
+    linear-gradient(180deg, #06070b 0%, #0a0d14 48%, #05060a 100%);
+  color: #c8c0d8;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 100% 32px, 32px 100%;
+  opacity: 0.18;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.08), transparent 24%),
+    radial-gradient(circle at 48% 72%, rgba(249, 115, 22, 0.05), transparent 30%);
+  filter: blur(20px);
+}
+
+body.about-open {
+  overflow: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2b38;
+  border-radius: 3px;
+}
